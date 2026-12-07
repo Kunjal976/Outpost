@@ -1,9 +1,11 @@
+
 'use client';
 
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
+import { OrganizationSwitcher } from "@clerk/nextjs";
 import {
   Show,
   SignInButton,
@@ -19,7 +21,8 @@ const SiteHeader = () => {
   const { isSignedIn, isLoaded } = useAuth();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-20 flex h-18 items-center justify-between border-b border-black/10 bg-white/95 px-6 backdrop-blur-md md:px-10">
+    <header className="fixed inset-x-0 top-0 z-20 flex h-18 items-center justify-between border-b 
+    border-white/10 bg-[#0a0a0a]/95 px-6 text-white backdrop-blur-md md:px-10">
 
       {/* Left: Logo */}
       <div className="flex items-center">
@@ -40,25 +43,26 @@ const SiteHeader = () => {
 
       {/* Center: Navigation */}
       {isLandingPage && (
-        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-10 text-sm font-medium text-black md:flex">
+        <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center
+         gap-10 text-sm font-medium text-white/90 md:flex">
 
           <Link
             href="#features"
-            className="transition-colors hover:text-black/60"
+            className="transition-colors hover:text-white/60"
           >
             Product
           </Link>
 
           <Link
             href="#how-it-works"
-            className="transition-colors hover:text-black/60"
+            className="transition-colors hover:text-white/60"
           >
             How it works
           </Link>
 
           <Link
             href="#pricing"
-            className="transition-colors hover:text-black/60"
+            className="transition-colors hover:text-white/60"
           >
             Pricing
           </Link>
@@ -71,25 +75,42 @@ const SiteHeader = () => {
 
         {isLoaded && (
           <>
+            <OrganizationSwitcher
+              afterCreateOrganizationUrl="/dashboard"
+              afterSelectOrganizationUrl="/dashboard"
+            />
             <Show when="signed-out">
               <SignInButton mode="modal">
-                <Button variant="ghost" size="sm"
-                  className="bg-gray-500 text-white hover:bg-orange-600 hover:text-white"
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="bg-white/10 text-white hover:bg-white/20 hover:text-white"
                 >
                   Sign in
                 </Button>
               </SignInButton>
 
               <SignUpButton mode="modal">
-                <Button variant="default" size="sm"
-                  className="bg-pink-500 text-white hover:bg-orange-600">
+                <Button
+                  variant="default"
+                  size="sm"
+                  className="bg-orange-500 text-white hover:bg-orange-600"
+                >
                   Sign up
                 </Button>
               </SignUpButton>
             </Show>
 
             <Show when="signed-in">
-              <UserButton />
+              <OrganizationSwitcher 
+                afterCreateOrganizationUrl="/dashboard"
+                afterSelectOrganizationUrl="dashboard"/>
+                isLandingPage && (
+                  <Button asChild size="sm">
+                    <Link href="/dashboard">Dashboard</Link>
+                  </Button>
+                )
+             
             </Show>
           </>
         )}

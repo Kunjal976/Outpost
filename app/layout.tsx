@@ -5,6 +5,7 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import { dark } from '@clerk/ui/themes'
 import AppShell from '@/components/AppShell'
 import './globals.css'
+import {UpgradeDialougeProvider} from '../components/upgradeDialouge'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -37,10 +38,12 @@ export default function RootLayout({
     >
       <html
         lang="en"
-        className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+         className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
       >
         <body className="min-h-full flex flex-col">
+          <UpgradeDialougeProvider>
           <AppShell>{children}</AppShell>
+          </UpgradeDialougeProvider>
         </body>
       </html>
     </ClerkProvider>

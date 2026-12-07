@@ -48,7 +48,7 @@ const surfaceIcons = {
 const stepIcons = {
   MessageSquareText,
   Bot,
-  Users2:Users,
+  Users2: Users,
 };
 
 function renderSurfaceMock(mockType: SurfaceFeature["mockType"]) {
@@ -382,28 +382,23 @@ export default function Home() {
               {pricing.subtitle}
             </p>
           </div>
+          <br/>
+          {/*Pricing tab*/}
 
           <Tabs
-            defaultValue="user"
+            defaultValue="account"
             className="mx-auto max-w-5xl items-center gap-10"
           >
-            <TabsList className="h-auto rounded-full border border-white/10 bg-white/3 p-1">
-              <TabsTrigger value="user" className={PRICING_TAB}>
-                Personal
-              </TabsTrigger>
-
-              <TabsTrigger value="organization" className={PRICING_TAB}>
-                Team
-              </TabsTrigger>
+            <TabsList className="h-auto rounded-full border border-white/10  bg-white/10 p-1">
+              <TabsTrigger value="user" className={PRICING_TAB}>Personal</TabsTrigger>
+              <TabsTrigger value="organisation" className={PRICING_TAB}>Team</TabsTrigger>
             </TabsList>
-
-            <TabsContent value="user">
-              <div>Personal Pricing</div>
+            <TabsContent value="user" className="w-full">
+              <PricingTable for="user"/>
             </TabsContent>
-
-            <TabsContent value="organization">
-              <div>Team Pricing</div>
-            </TabsContent>
+            <TabsContent value="organisation" className="w-full">
+              <PricingTable for="organization"/>
+              </TabsContent>
           </Tabs>
 
           {/* Early Access Pricing Placeholder */}
