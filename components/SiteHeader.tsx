@@ -13,7 +13,7 @@ import {
   UserButton,
   useAuth,
 } from '@clerk/nextjs';
-
+import PlanButton from './PlanButton'
 const SiteHeader = () => {
   const pathname = usePathname();
   const isLandingPage = pathname === '/';
@@ -75,10 +75,7 @@ const SiteHeader = () => {
 
         {isLoaded && (
           <>
-            <OrganizationSwitcher
-              afterCreateOrganizationUrl="/dashboard"
-              afterSelectOrganizationUrl="/dashboard"
-            />
+            
             <Show when="signed-out">
               <SignInButton mode="modal">
                 <Button
@@ -105,12 +102,13 @@ const SiteHeader = () => {
               <OrganizationSwitcher 
                 afterCreateOrganizationUrl="/dashboard"
                 afterSelectOrganizationUrl="dashboard"/>
-                isLandingPage && (
+                {isLandingPage ?(
                   <Button asChild size="sm">
                     <Link href="/dashboard">Dashboard</Link>
-                  </Button>
+                  </Button>):(
+                  <PlanButton/>
                 )
-             
+              }
             </Show>
           </>
         )}
