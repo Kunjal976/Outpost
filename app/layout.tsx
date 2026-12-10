@@ -1,11 +1,11 @@
-
 import type { Metadata } from 'next'
 import { ClerkProvider } from '@clerk/nextjs'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { dark } from '@clerk/ui/themes'
+import { Toaster } from '@/components/ui/sonner'
 import AppShell from '@/components/AppShell'
 import './globals.css'
-import {UpgradeDialougeProvider} from '../components/upgradeDialouge'
+import { UpgradeDialougeProvider } from '../components/upgradeDialouge'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -38,12 +38,13 @@ export default function RootLayout({
     >
       <html
         lang="en"
-         className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
+        className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
       >
         <body className="min-h-full flex flex-col">
           <UpgradeDialougeProvider>
-          <AppShell>{children}</AppShell>
+            <AppShell>{children}</AppShell>
           </UpgradeDialougeProvider>
+          <Toaster richColors />
         </body>
       </html>
     </ClerkProvider>
