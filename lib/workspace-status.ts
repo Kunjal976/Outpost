@@ -1,4 +1,7 @@
 // Fields every workspace card needs, including what decides "last activity".
+
+import { WorkspaceStatus } from "./generated/prisma/enums";
+
 export const workspaceCardSelect = {
   id: true,
   name: true,
@@ -26,4 +29,15 @@ export function withLastActivity<
     ...workspace,
     lastActivity: new Date(Math.max(...times.map((t) => t?.getTime() ?? 0))),
   };
+}
+export const WORKSPACE_STATUSES: { status: WorkspaceStatus; title: string }[] =
+[
+  { status: "PLANNING", title: "Planning" },
+  { status: "IN_PROGRESS", title: "In progress" },
+  { status: "IN_REVIEW", title: "In review" },
+  { status: "DONE", title: "Done" },
+];
+
+export function statusTitle(status: WorkspaceStatus) {
+  return WORKSPACE_STATUSES.find((s) => s.status === status)?.title ?? status;
 }

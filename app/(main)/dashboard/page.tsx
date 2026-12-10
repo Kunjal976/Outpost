@@ -8,8 +8,8 @@ import Link from 'next/link';
 import React from 'react'
 import { KanbanSquare, Plus } from 'lucide-react';
 import { RecentWorkspaces } from './_components/RecentWorkspaces';
-import WorkspaceDialog from '@/components/ui/WorkspaceDialog';
-//import WorkspaceDialog from '.'
+import WorkspaceDialog from '@/components/WorkspaceDialog';
+
 const RECENT_COUNT = 4;
 const DashboardPage = async () => {
   const user = await checkUser();
@@ -27,8 +27,8 @@ const DashboardPage = async () => {
       <section className="mx-auto max-w-6xl">
         <div className="mb-4 flex items-end justify-between gap-4">
           <div>
-            <p className="text-xs tetx-muted-foreground">{orgName}</p>
-            <h2 className="text-lg fonr-semibold">Recent workspaces</h2>
+            <p className="text-xs text-muted-foreground">{orgName}</p>
+            <h2 className="text-lg font-semibold">Recent workspaces</h2>
           </div>
           <div className="flex items-center gap-2">
             {workspaces.length > 0 && (
