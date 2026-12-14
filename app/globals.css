@@ -123,18 +123,23 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
   }
-  h1,h2,h3{
-    font-family : var(--font-heading);
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
   }
 
-  .bn-container :is(h1,h2,h3){
-    font-family:inherit;
+  .bn-container :is(h1, h2, h3) {
+    font-family: inherit;
   }
 }
 
@@ -143,6 +148,7 @@
   from {
     transform: perspective(1200px) rotateX(16deg) scale(0.96);
   }
+
   to {
     transform: perspective(1200px) rotateX(0deg) scale(1);
   }
@@ -151,12 +157,22 @@
 /* Tailwind v4 @utility directives */
 @utility topo-bg {
   position: relative;
-  background-image: 
-    radial-gradient(ellipse 75% 50% at 50% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 70%),
-    url('/social/textures/topo-dark.svg');
-  background-position: center top;
-  background-repeat: no-repeat;
-  background-size: cover;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(ellipse 75% 50% at 50% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 70%),
+      url('/social/textures/topo-dark.svg');
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-size: cover;
+    opacity: 0.3;
+  }
 }
 
 @utility survey-frame {
@@ -202,18 +218,19 @@
 @layer utilities {
   .topo-bg {
     position: relative;
-    background-image: 
+    background-image:
       radial-gradient(ellipse 75% 50% at 50% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 70%),
       url('/social/textures/topo-dark.svg');
     background-position: center top;
     background-repeat: no-repeat;
     background-size: cover;
+    
   }
 
   .dark .topo-bg,
   [data-theme="dark"] .topo-bg,
   .topo-bg-dark {
-    background-image: 
+    background-image:
       radial-gradient(ellipse 75% 50% at 50% 0%, rgba(245, 158, 11, 0.15) 0%, transparent 70%),
       url('/social/textures/topo.svg');
   }
@@ -261,4 +278,3 @@
     }
   }
 }
-

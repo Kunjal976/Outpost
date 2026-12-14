@@ -3,7 +3,8 @@ import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 
 const isProtectedRoute = createRouteMatcher([
   "/dashboard(.*)",
-  "/workspace(.*)",
+  //"/workspace(.*)",
+  "/workspaces(.*)",
 ]);
 
 export default clerkMiddleware(async (auth, req) => {

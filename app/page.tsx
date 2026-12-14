@@ -81,6 +81,7 @@ export default function Home() {
 
       {/* Hero Section */}
       <section className="relative topo-bg overflow-hidden border-b border-border/40 py-20 md:py-28 lg:py-32">
+        
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col items-center text-center">
 
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1 text-xs font-mono text-muted-foreground shadow-xs">
@@ -382,7 +383,7 @@ export default function Home() {
               {pricing.subtitle}
             </p>
           </div>
-          <br/>
+          <br />
           {/*Pricing tab*/}
 
           <Tabs
@@ -394,11 +395,11 @@ export default function Home() {
               <TabsTrigger value="organisation" className={PRICING_TAB}>Team</TabsTrigger>
             </TabsList>
             <TabsContent value="user" className="w-full">
-              <PricingTable for="user"/>
+              <PricingTable for="user" />
             </TabsContent>
             <TabsContent value="organisation" className="w-full">
-              <PricingTable for="organization"/>
-              </TabsContent>
+              <PricingTable for="organization" />
+            </TabsContent>
           </Tabs>
 
           {/* Early Access Pricing Placeholder */}

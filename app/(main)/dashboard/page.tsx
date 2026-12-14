@@ -9,6 +9,7 @@ import React from 'react'
 import { KanbanSquare, Plus } from 'lucide-react';
 import { RecentWorkspaces } from './_components/RecentWorkspaces';
 import WorkspaceDialog from '@/components/WorkspaceDialog';
+import { DashboardPrompt } from '@/app/_components/DashboardPrompt';
 
 const RECENT_COUNT = 4;
 const DashboardPage = async () => {
@@ -23,7 +24,7 @@ const DashboardPage = async () => {
     .slice(0, RECENT_COUNT);
   return (
     <div className="p-8">
-      { /*Dashboard prompt*/}
+      <DashboardPrompt/>
       <section className="mx-auto max-w-6xl">
         <div className="mb-4 flex items-end justify-between gap-4">
           <div>
